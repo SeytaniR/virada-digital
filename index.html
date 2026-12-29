@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f9d68" />
+  <title>Virada Digital — Redesign de Sites com Prévia Gratuita</title>
+  <meta name="description" content="Reconstruímos o site da sua empresa com visual atual, modo claro e escuro, navegação rápida no celular e foco em gerar contatos. Veja a prévia pronta antes de decidir." />
+  <meta property="og:title" content="Virada Digital — Primeiro você vê o seu novo site pronto" />
+  <meta property="og:description" content="Transformamos sites antigos em experiências rápidas, responsivas e preparadas para converter no celular. Avalie a prévia antes de fechar." />
+  <meta property="og:image" content="./assets/hero-virada.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/logo-virada.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("virada_theme");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Virada Digital — Início">
+        <img src="./assets/logo-virada.png" alt="" class="brand-logo-img" width="36" height="36" />
+        <span>Virada Digital</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#segmentos">Segmentos</a>
+        <a href="#antes-depois">Antes &amp; Depois</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#entregas">O que inclui</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle id="header-theme-btn" aria-label="Mudar para modo escuro" title="Alternar modo claro e escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <a href="#contato" class="btn btn-primary btn-sm header-cta">Pedir prévia gratuita</a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-open" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+      <div class="mobile-drawer-head">
+        <span class="brand-lockup" style="font-size:1.1rem">
+          <img src="./assets/logo-virada.png" alt="" class="brand-logo-img" width="32" height="32" />
+          <span>Virada Digital</span>
+        </span>
+        <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Fechar menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer-links" aria-label="Links móveis">
+        <a href="#segmentos">Segmentos</a>
+        <a href="#antes-depois">Antes &amp; Depois</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#entregas">O que inclui</a>
+        <a href="#historia">Quem somos</a>
+        <a href="#planos">Planos</a>
+        <a href="#faq">Dúvidas frequentes</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <a href="#contato" class="btn btn-primary btn-block">Pedir prévia gratuita</a>
+        <button type="button" class="btn btn-secondary btn-block" data-theme-toggle>
+          Alternar: <span data-theme-label>Modo Escuro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <img src="./assets/hero-virada.jpg" alt="Smartphone e notebook em ambiente moderno representando a presença digital responsiva" class="hero-bg" fetchpriority="high" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <span class="hero-eyebrow">Redesign de sites com risco zero</span>
+          <h1 class="hero-title">Primeiro você vê o seu novo site pronto. Depois você decide.</h1>
+          <p class="hero-subtitle">Reconstruímos o site atual da sua empresa em uma versão rápida, com temas claro e escuro e pensada para gerar contatos no celular. Você testa o link funcionando antes de fechar.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary btn-lg">Solicitar prévia gratuita</a>
+            <a href="#antes-depois" class="btn btn-hero-ghost btn-lg">Ver Antes &amp; Depois</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>R$ 0</strong>
+              <span>para avaliar a prévia no ar</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Claro &amp; Escuro</strong>
+              <span>nativos em todas as telas</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Mobile-first</strong>
+              <span>contato rápido pelo WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmentos que atendemos -->
+    <section class="segments-strip" id="segmentos" aria-labelledby="segments-heading">
+      <div class="container">
+        <div class="segments-head">
+          <span class="eyebrow" id="segments-heading">Segmentos que atendemos</span>
+          <span class="segments-sub">Estrutura pensada para a rotina comercial de cada negócio</span>
+        </div>
+        <div class="segments-grid">
+          <div class="segment-card">
+            <span class="segment-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17a2 2 0 1 1-4 0m18 0a2 2 0 1 1-4 0M3 12l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 7l2 5v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            </span>
+            <strong class="segment-title">Revendas de Veículos</strong>
+            <span class="segment-hint">Estoque, filtros e simulador</span>
+          </div>
+
+          <div class="segment-card">
+            <span class="segment-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M12 10v6M9 13h6"/></svg>
+            </span>
+            <strong class="segment-title">Clínicas e Saúde</strong>
+            <span class="segment-hint">Especialidades e agendamento</span>
+          </div>
+
+          <div class="segment-card">
+            <span class="segment-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3c2 2 2 6 0 8v10M15 3v7"/></svg>
+            </span>
+            <strong class="segment-title">Restaurantes</strong>
+            <span class="segment-hint">Cardápio ágil e reservas</span>
+          </div>
+
+          <div class="segment-card">
+            <span class="segment-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>
+            </span>
+            <strong class="segment-title">Oficinas e Auto Centers</strong>
+            <span class="segment-hint">Serviços e orçamento rápido</span>
+          </div>
+
+          <div class="segment-card">
+            <span class="segment-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            <strong class="segment-title">Imobiliárias</strong>
+            <span class="segment-hint">Catálogo de imóveis e visitas</span>
+          </div>
+
+          <div class="segment-card">
+            <span class="segment-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>
+            </span>
+            <strong class="segment-title">Escritórios e Serviços</strong>
+            <span class="segment-hint">Autoridade e contato direto</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Antes & Depois -->
+    <section class="section" id="antes-depois">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Antes &amp; Depois</span>
+          <h2 class="section-title">O que muda na prática no seu novo site</h2>
+          <p class="section-lead">Corrigimos os pontos que fazem visitantes desistirem logo nos primeiros segundos e organizamos a página para facilitar o contato comercial.</p>
+        </div>
+
+        <div class="case-layout">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="browser-url">suaempresa.com.br</span>
+              <div class="preview-mode-switch" role="group" aria-label="Alternar tema da demonstração">
+                <button type="button" class="is-active" data-demo-mode="light" aria-pressed="true">Claro</button>
+                <button type="button" data-demo-mode="dark" aria-pressed="false">Escuro</button>
+              </div>
+            </div>
+            <div class="browser-viewport">
+              <img src="./assets/demo-light.svg" alt="Exemplo ilustrativo de site moderno no modo claro" id="demo-preview-img" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="case-side">
+            <div class="case-metrics">
+              <div class="case-metric">
+                <strong>2 temas</strong>
+                <span>claro e escuro nativos</span>
+              </div>
+              <div class="case-metric">
+                <strong>Mobile-first</strong>
+                <span>leitura fluida no celular</span>
+              </div>
+              <div class="case-metric">
+                <strong>1 toque</strong>
+                <span>direto pro seu WhatsApp</span>
+              </div>
+            </div>
+
+            <div class="ba-grid">
+              <div class="ba-box is-before">
+                <h3>Antes (site antigo)</h3>
+                <ul class="ba-list">
+                  <li>Fotos desalinhadas misturando vertical e horizontal na grade</li>
+                  <li>Barras flutuantes cobrindo botões e textos no celular</li>
+                  <li>Ícones com erro, links quebrados e informações divergentes</li>
+                  <li>Descrições poluídas e difíceis de ler rapidamente</li>
+                  <li>Formulários longos pedindo dados demais logo no início</li>
+                </ul>
+              </div>
+              <div class="ba-box is-after">
+                <h3>Depois (novo site)</h3>
+                <ul class="ba-list">
+                  <li>Grade padronizada com galerias limpas e carregamento leve</li>
+                  <li>100% responsivo no celular, tablet e computador</li>
+                  <li>Contatos, horários e links revisados em um único padrão</li>
+                  <li>Ofertas e diferenciais organizados para leitura imediata</li>
+                  <li>Simulações simples e contato pronto direto pelo WhatsApp</li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <a href="#contato" class="btn btn-primary btn-sm">Quero ver no meu site</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="section section-alt" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Processo simples</span>
+          <h2 class="section-title">Como funciona em 3 passos</h2>
+          <p class="section-lead">Sem reuniões intermináveis e sem cobrança adiantada: você avalia o resultado funcionando no próprio celular.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Diagnóstico do site atual</h3>
+            <p>Analisamos o que hoje atrapalha o seu visitante: lentidão, visual datado, adaptação ruim no celular ou caminhos confusos até o contato.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Prévia navegável fora do Google</h3>
+            <p>Construímos uma prévia privada com as informações reais da sua empresa, modo claro e escuro e botões prontos para o WhatsApp — sem indexar nos buscadores.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Decisão sem pressão</h3>
+            <p>Aprovou o resultado? Ajustamos os detalhes finais e publicamos no seu domínio oficial. Não fez sentido para o seu momento? A prévia é retirada sem custo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- O que inclui -->
+    <section class="section" id="entregas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Padrão de entrega</span>
+          <h2 class="section-title">O que já entra em cada redesign</h2>
+          <p class="section-lead">Cada detalhe é pensado para transmitir confiança desde o primeiro clique e facilitar a decisão do seu cliente.</p>
+        </div>
+
+        <div class="deliverables-grid">
+          <article class="deliverable-item">
+            <h3>Prévia privada e protegida</h3>
+            <p>Link exclusivo de avaliação mantido fora dos buscadores para preservar sua marca durante a análise.</p>
+          </article>
+          <article class="deliverable-item">
+            <h3>Conversão pensada no celular</h3>
+            <p>Leitura confortável, botões acessíveis com o polegar e atalhos curtos para o atendimento da sua equipe.</p>
+          </article>
+          <article class="deliverable-item">
+            <h3>Formulários sem fricção</h3>
+            <p>Substituímos cadastros longos por pedidos enxutos e simulações rápidas que aumentam o número de contatos.</p>
+          </article>
+          <article class="deliverable-item">
+            <h3>Modos claro e escuro integrados</h3>
+            <p>Visual atual em qualquer horário e aparelho, com contraste revisado em todos os textos e botões.</p>
+          </article>
+          <article class="deliverable-item">
+            <h3>Revisão de contatos e rotas</h3>
+            <p>Telefones, horários, mapa, Google Maps, Waze e redes sociais conferidos para evitar links quebrados.</p>
+          </article>
+          <article class="deliverable-item">
+            <h3>Estrutura pronta para evoluir</h3>
+            <p>Base organizada para receber painel próprio ou integração com o seu sistema atual quando a empresa quiser.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- História + Compromissos -->
+    <section class="section section-alt" id="historia">
+      <div class="container story-layout">
+        <div class="story-copy">
+          <span class="eyebrow">Sobre a Virada Digital</span>
+          <h2 class="section-title">Invertemos o jeito tradicional de contratar um site.</h2>
+          <p>Quase todo empresário já enfrentou a mesma frustração: pagou por um site que demorou meses para sair, ficou preso a layouts engessados e no fim não trouxe retorno proporcional em mensagens ou vendas.</p>
+          <p>A Virada Digital nasceu para eliminar esse risco. Em vez de vender promessas em apresentação, reorganizamos o conteúdo que sua empresa já tem em uma nova experiência profissional e entregamos um link real para você testar na palma da mão antes de decidir.</p>
+        </div>
+
+        <aside class="trust-card" aria-label="Nossos compromissos">
+          <h3 style="font-size:1.3rem;">Nossos compromissos</h3>
+          <div class="trust-list">
+            <div class="trust-item">
+              <span class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+              <div>
+                <strong>Prévia real antes de fechar</strong>
+                <span>Você navega pelo novo site no celular e no computador sem pagar nada adiantado.</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+              <div>
+                <strong>Privacidade total</strong>
+                <span>A demonstração fica fora dos buscadores e acessível somente para quem recebe o link.</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+              <div>
+                <strong>Domínio e dados 100% seus</strong>
+                <span>Seu endereço oficial (.com.br) e todo o conteúdo permanecem sob controle da sua empresa.</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+              <div>
+                <strong>Atendimento direto e objetivo</strong>
+                <span>Sem burocracia ou fila de chamados: contato próximo do diagnóstico até a publicação.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Formatos de contratação</span>
+          <h2 class="section-title">Escolha o ritmo ideal para sua empresa</h2>
+          <p class="section-lead">Comece pela prévia sem custo e só avance para a publicação quando estiver seguro do resultado.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <div><span class="badge badge-neutral">Risco zero</span></div>
+            <h3>Prévia de Demonstração</h3>
+            <div class="plan-price">Gratuita</div>
+            <p class="plan-desc">Avalie a evolução real do seu site antes de assumir qualquer investimento.</p>
+            <ul class="plan-list">
+              <li>Diagnóstico objetivo do site atual</li>
+              <li>Link privado fora dos buscadores</li>
+              <li>Versão celular e desktop com seus dados</li>
+              <li>Sem compromisso de contratação</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-block" data-select-plan="Prévia gratuita">Pedir prévia gratuita</button>
+          </article>
+
+          <article class="plan-card is-featured">
+            <div><span class="badge badge-accent">Recomendado</span></div>
+            <h3>Virada Oficial</h3>
+            <div class="plan-price">Projeto único</div>
+            <p class="plan-desc">Substituição completa do site antigo pela nova versão pronta para vender.</p>
+            <ul class="plan-list">
+              <li>Revisão final de textos, fotos, links e contatos</li>
+              <li>Publicação no seu domínio oficial (.com.br)</li>
+              <li>Estrutura otimizada para velocidade e buscadores</li>
+              <li>Acompanhamento direto na virada de chave</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-block" data-select-plan="Virada Oficial">Solicitar orçamento</button>
+          </article>
+
+          <article class="plan-card">
+            <div><span class="badge badge-neutral">Contínuo</span></div>
+            <h3>Plano Evolução</h3>
+            <div class="plan-price">Mensalidade opcional</div>
+            <p class="plan-desc">Para empresas que querem delegar manutenção, atualizações e integrações.</p>
+            <ul class="plan-list">
+              <li>Hospedagem monitorada e suporte prioritário</li>
+              <li>Atualização periódica de ofertas e catálogo</li>
+              <li>Integração com sistemas externos ou painel próprio</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-block" data-select-plan="Plano Evolução">Conversar sobre manutenção</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dúvidas frequentes</span>
+          <h2 class="section-title">Respostas diretas antes de começarmos</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>E se eu olhar a prévia e decidir não fechar?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">Sem problema nenhum. A demonstração é removida do ar e você não paga absolutamente nada.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>A prévia aparece no Google como site duplicado?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">Não. Enquanto estiver em avaliação, o link é configurado para ficar fora dos buscadores — somente quem recebe o endereço direto consegue abrir.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Vou perder meu domínio atual (.com.br)?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">Não. Assim que você aprovar, o novo site é publicado no mesmo endereço oficial que seus clientes já conhecem.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Quais tipos de empresa vocês atendem?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">Qualquer negócio que tenha um site antigo ou pouco eficiente no celular: revendas de veículos, clínicas, restaurantes, oficinas, imobiliárias, escritórios e prestadores de serviço.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Consigo continuar usando meu sistema atual de estoque ou catálogo?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">Sim. Se o seu sistema atual disponibilizar feed XML, JSON ou API, avaliamos a integração automática para você não ter trabalho dobrado. Também podemos oferecer painel simples ou atualização assistida.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solicitar Prévia Gratuita -->
+    <section class="section" id="contato">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <span class="eyebrow">Comece agora</span>
+          <h2 class="section-title">Solicite a prévia gratuita do seu novo site</h2>
+          <p class="section-lead">Envie o endereço atual da sua empresa e preparamos uma avaliação objetiva para você enxergar na prática o quanto o visual e a navegação podem evoluir.</p>
+
+          <div class="contact-meta-list">
+            <div class="contact-meta-item" id="contact-wa-item" hidden>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <a id="contact-wa-link" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <div class="contact-meta-item" id="contact-email-item" hidden>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+              <a id="contact-email-link"></a>
+            </div>
+            <div class="contact-meta-item" id="contact-ig-item" hidden>
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+              <a id="contact-ig-link" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <div class="contact-meta-item">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span id="contact-area">Atendimento para todo o Brasil</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form class="contact-form" id="preview-request-form">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="contact-name">Seu nome</label>
+                <input type="text" id="contact-name" class="input" placeholder="Como podemos te chamar?" required />
+              </div>
+              <div class="field">
+                <label for="contact-company">Nome da empresa</label>
+                <input type="text" id="contact-company" class="input" placeholder="Ex.: Auto Sul Veículos" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-website">Endereço do site atual</label>
+              <input type="text" id="contact-website" class="input" placeholder="www.suaempresa.com.br" required />
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="contact-segment">Segmento</label>
+                <select id="contact-segment" class="select">
+                  <option value="Revenda de Veículos">Revenda de Veículos</option>
+                  <option value="Clínica ou Saúde">Clínica ou Saúde</option>
+                  <option value="Restaurante ou Gastronomia">Restaurante ou Gastronomia</option>
+                  <option value="Oficina ou Auto Center">Oficina ou Auto Center</option>
+                  <option value="Imobiliária">Imobiliária</option>
+                  <option value="Escritório ou Serviços">Escritório ou Serviços</option>
+                  <option value="Outro segmento">Outro segmento</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contact-plan">Formato de interesse</label>
+                <select id="contact-plan" class="select">
+                  <option value="Prévia gratuita">Prévia gratuita</option>
+                  <option value="Virada Oficial">Virada Oficial</option>
+                  <option value="Plano Evolução">Plano Evolução</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-notes">O que você gostaria de melhorar? (opcional)</label>
+              <textarea id="contact-notes" class="textarea" placeholder="Conte rapidamente o que mais incomoda hoje no seu site ou nos contatos pelo celular..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="contact-submit-btn">Solicitar prévia gratuita</button>
+            <p class="form-note">Sem compromisso. Não pedimos cartão, CPF ou dados bancários.</p>
+
+            <div class="form-confirmation" id="form-confirmation" hidden role="status" aria-live="polite">
+              <strong>Solicitação pronta!</strong>
+              <p id="form-confirmation-text"></p>
+              <a id="form-confirmation-wa" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer" hidden>Abrir no WhatsApp</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-lockup">
+            <img src="./assets/logo-virada.png" alt="" class="brand-logo-img" width="36" height="36" />
+            <span>Virada Digital</span>
+          </a>
+          <p class="footer-desc">Redesign de sites com foco em clareza, velocidade no celular e resultados reais. Primeiro você vê o seu novo site pronto; depois você decide.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#segmentos">Segmentos atendidos</a></li>
+            <li><a href="#antes-depois">Antes &amp; Depois</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#planos">Planos</a></li>
+            <li><a href="#faq">Dúvidas frequentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul class="footer-links">
+            <li><a href="#contato">Solicitar prévia gratuita</a></li>
+            <li><a id="footer-wa-link" target="_blank" rel="noopener noreferrer" hidden></a></li>
+            <li><a id="footer-email-link" hidden></a></li>
+            <li><a id="footer-ig-link" target="_blank" rel="noopener noreferrer" hidden></a></li>
+            <li>Atendimento para todo o Brasil</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> Virada Digital. Todos os direitos reservados.</span>
+        <span>Web &amp; Conversão</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
