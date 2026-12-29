@@ -85,6 +85,7 @@
       </nav>
       <div class="mobile-drawer-foot">
         <a href="#contato" class="btn btn-primary btn-block">Pedir prévia gratuita</a>
+        <a id="drawer-wa-link" href="https://wa.me/555191786567?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20pr%C3%A9via%20gratuita%20do%20novo%20site%20da%20minha%20empresa." class="btn btn-secondary btn-block" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
         <button type="button" class="btn btn-secondary btn-block" data-theme-toggle>
           Alternar: <span data-theme-label>Modo Escuro</span>
         </button>
@@ -482,9 +483,9 @@
           <p class="section-lead">Envie o endereço atual da sua empresa e preparamos uma avaliação objetiva para você enxergar na prática o quanto o visual e a navegação podem evoluir.</p>
 
           <div class="contact-meta-list">
-            <div class="contact-meta-item" id="contact-wa-item" hidden>
+            <div class="contact-meta-item" id="contact-wa-item">
               <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-              <a id="contact-wa-link" target="_blank" rel="noopener noreferrer"></a>
+              <a id="contact-wa-link" href="https://wa.me/555191786567?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20pr%C3%A9via%20gratuita%20do%20novo%20site%20da%20minha%20empresa." target="_blank" rel="noopener noreferrer">WhatsApp: +55 51 9178-6567</a>
             </div>
             <div class="contact-meta-item" id="contact-email-item" hidden>
               <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
@@ -498,6 +499,13 @@
               <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
               <span id="contact-area">Atendimento para todo o Brasil</span>
             </div>
+          </div>
+
+          <div class="contact-direct-actions" id="contact-direct-actions">
+            <a id="contact-direct-wa-btn" href="https://wa.me/555191786567?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20pr%C3%A9via%20gratuita%20do%20novo%20site%20da%20minha%20empresa." class="btn btn-primary" data-wa-digits="555191786567" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Falar direto no WhatsApp</span>
+            </a>
           </div>
         </div>
 
@@ -547,7 +555,7 @@
               <textarea id="contact-notes" class="textarea" placeholder="Conte rapidamente o que mais incomoda hoje no seu site ou nos contatos pelo celular..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg btn-block" id="contact-submit-btn">Solicitar prévia gratuita</button>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="contact-submit-btn">Enviar solicitação no WhatsApp</button>
             <p class="form-note">Sem compromisso. Não pedimos cartão, CPF ou dados bancários.</p>
 
             <div class="form-confirmation" id="form-confirmation" hidden role="status" aria-live="polite">
@@ -588,9 +596,9 @@
           <h4>Contato</h4>
           <ul class="footer-links">
             <li><a href="#contato">Solicitar prévia gratuita</a></li>
-            <li><a id="footer-wa-link" target="_blank" rel="noopener noreferrer" hidden></a></li>
-            <li><a id="footer-email-link" hidden></a></li>
-            <li><a id="footer-ig-link" target="_blank" rel="noopener noreferrer" hidden></a></li>
+            <li id="footer-wa-item"><a id="footer-wa-link" href="https://wa.me/555191786567?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20pr%C3%A9via%20gratuita%20do%20novo%20site%20da%20minha%20empresa." target="_blank" rel="noopener noreferrer">WhatsApp: +55 51 9178-6567</a></li>
+            <li id="footer-email-item" hidden><a id="footer-email-link"></a></li>
+            <li id="footer-ig-item" hidden><a id="footer-ig-link" target="_blank" rel="noopener noreferrer"></a></li>
             <li>Atendimento para todo o Brasil</li>
           </ul>
         </div>

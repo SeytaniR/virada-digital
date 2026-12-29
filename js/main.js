@@ -99,14 +99,47 @@ function applyContactConfig(cfg) {
     if (areaEl) areaEl.textContent = c.serviceArea;
   }
 
+  const defaultWaUrl = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(
+        "Olá! Gostaria de solicitar uma prévia gratuita do novo site da minha empresa."
+      )}`
+    : "";
+
   const waItem = document.getElementById("contact-wa-item");
   const waLink = document.getElementById("contact-wa-link");
-  if (waDigits && waItem && waLink) {
-    waItem.hidden = false;
-    waLink.textContent = c.whatsappDisplay || waDigits;
-    waLink.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(
-      "Olá! Gostaria de solicitar uma prévia gratuita do novo site da minha empresa."
-    )}`;
+  const directActions = document.getElementById("contact-direct-actions");
+  const directWaBtn = document.getElementById("contact-direct-wa-btn");
+  const drawerWaLink = document.getElementById("drawer-wa-link");
+  const footerWaItem = document.getElementById("footer-wa-item");
+  const footerWa = document.getElementById("footer-wa-link");
+
+  if (waDigits) {
+    const waLabel = `WhatsApp: ${c.whatsappDisplay || waDigits}`;
+    if (waItem && waLink) {
+      waItem.hidden = false;
+      waLink.textContent = waLabel;
+      waLink.href = defaultWaUrl;
+    }
+    if (directActions && directWaBtn) {
+      directActions.hidden = false;
+      directWaBtn.href = defaultWaUrl;
+      directWaBtn.dataset.waDigits = waDigits;
+    }
+    if (drawerWaLink) {
+      drawerWaLink.hidden = false;
+      drawerWaLink.href = defaultWaUrl;
+    }
+    if (footerWaItem && footerWa) {
+      footerWaItem.hidden = false;
+      footerWa.hidden = false;
+      footerWa.textContent = waLabel;
+      footerWa.href = defaultWaUrl;
+    }
+  } else {
+    if (waItem) waItem.hidden = true;
+    if (directActions) directActions.hidden = true;
+    if (drawerWaLink) drawerWaLink.hidden = true;
+    if (footerWaItem) footerWaItem.hidden = true;
   }
 
   const emailItem = document.getElementById("contact-email-item");
@@ -126,20 +159,18 @@ function applyContactConfig(cfg) {
   }
 
   // Footer links dinâmicos
-  const footerWa = document.getElementById("footer-wa-link");
-  if (waDigits && footerWa) {
-    footerWa.hidden = false;
-    footerWa.textContent = c.whatsappDisplay || "WhatsApp";
-    footerWa.href = `https://wa.me/${waDigits}`;
-  }
+  const footerEmailItem = document.getElementById("footer-email-item");
   const footerEmail = document.getElementById("footer-email-link");
   if (c.email && footerEmail) {
+    if (footerEmailItem) footerEmailItem.hidden = false;
     footerEmail.hidden = false;
     footerEmail.textContent = c.email;
     footerEmail.href = `mailto:${c.email}`;
   }
+  const footerIgItem = document.getElementById("footer-ig-item");
   const footerIg = document.getElementById("footer-ig-link");
   if (c.instagramUrl && footerIg) {
+    if (footerIgItem) footerIgItem.hidden = false;
     footerIg.hidden = false;
     footerIg.textContent = c.instagramHandle || "Instagram";
     footerIg.href = c.instagramUrl;
@@ -175,7 +206,11 @@ function initContactForm(getConfig) {
       `• Interesse: ${plan}\n` +
       (notes ? `• Observações: ${notes}\n` : "");
 
-    const waDigits = String(getConfig()?.contact?.whatsappNumber || "").replace(/\D/g, "");
+    const rawWa =
+      getConfig()?.contact?.whatsappNumber ||
+      document.getElementById("contact-direct-wa-btn")?.dataset.waDigits ||
+      "";
+    const waDigits = String(rawWa).replace(/\D/g, "");
     if (waDigits) {
       const url = `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
